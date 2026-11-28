@@ -403,3 +403,8 @@ Hits received: 94. Hits excluded: . Hits included: .
 
 26/11/2026 Scientific definition of wastewater being used
 A complex, dynamic, multi-origin microbial matrix collected from a municipal catchment area
+
+28/11/2026 New NCBI SRA run selector search for Bioprojects
+geopandas version: 1.1.4
+pandas version: 3.0.5
+Shapely version: 2.1.2

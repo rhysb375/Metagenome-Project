@@ -408,3 +408,6 @@ A complex, dynamic, multi-origin microbial matrix collected from a municipal cat
 geopandas version: 1.1.4
 pandas version: 3.0.5
 Shapely version: 2.1.2
+0 FASTQ file duplicates from checksum verification.
+
+No need to checksum verify on literature gained Bioprojects because they have been screened for duplication risk - "mentions of reusing / reanalysing Bioprojects etc."

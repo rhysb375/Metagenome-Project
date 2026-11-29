@@ -430,3 +430,28 @@ AND "METAGENOMIC"[Source] AND "WGS"[Strategy] AND "ILLUMINA"[Platform] AND ("201
 Included taxonomy IDs in the search queries.
 txid527639[ORGN] - wastewater metagenomes.
 txid408170[ORGN] - human gut metagenomes.
+
+29/11/2026
+22 states for analysis set done from literature and NCBI SRA
+Andhra Pradesh
+Assam
+Bihar
+Delhi
+Haryana
+Himachal Pradesh
+Jammu and Kashmir
+Jharkhand
+Karnataka
+Kerala
+Ladakh
+Madhya Pradesh
+Maharashtra
+Manipur
+Mizoram
+Nagaland
+Rajasthan
+Tamil Nadu
+Telangana
+Tripura
+Uttar Pradesh
+West Bengal

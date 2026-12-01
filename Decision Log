@@ -458,3 +458,80 @@ West Bengal
 
 LADAKH has no exposure variable data. So ANY LADAKH SAMPLES MERGED INTO JAMMU AND KASHMIR. ESSENTIALLY THE SAME IN TERMS OF MICROBIOME.
 THEREFORE WE HAVE 21 STATES. 
+
+1/12/2026 construction of the state-by-year exposure variable table
+1. Purpose
+
+The previous exposure table held one row per state, each value being a mean across 2015–2022. That structure permitted only between-state comparison. The table was rebuilt at state × year resolution so that within-state variation over time is available to the analysis, and so that each sample can be matched to the exposure values applying in its own year of collection.
+
+2. Source files
+Variable	Source file	Native resolution
+mean_temp_C	CRU_temperature_2001_2025_by_state.csv	state × year
+rainfall_mm	rainfall_mm_by_state_year.csv	state × year
+uvb_average	uvb_by_state_year.csv	state × year
+pm25_mean	pm2.5_state_averaged3.csv	state × year (wide)
+poor_sanitation_pct	poor_sanitation_2015_2022_-_Best.csv	state × year
+infectious_pct_of_certified_deaths	mccd_infectious_share_by_state.csv	state × year
+urban_pct	Population_projections_2011_2036_by_state.csv	state × year
+tourism_per_person	RBI_domestic_tourist_visits_2011_2024_by_state.csv	state × year
+pct_population_affected_by_flooding	emdat_floods_by_state_year.csv	state × year
+livestock_per_capita	previous combined table	state only
+3. State name harmonisation
+
+Source files use inconsistent forms of the same state name ("Jammu & Kashmir", "Jammu and Kashmir", "Jammu & Kashmir (UT)"). All names were normalised by converting to lower case, replacing the ampersand with "and", removing any parenthetical "(UT)" suffix, and collapsing repeated whitespace. Normalisation was applied uniformly to every source before joining.
+
+4. Merger of Ladakh into Jammu and Kashmir
+
+Ladakh separated from Jammu and Kashmir on 31 October 2019. Several sources report the two as separate units for part or all of the study period. Since the outcome data treats them as a single unit, the exposure data was merged to match.
+
+Three merge rules were applied according to the nature of the variable.
+
+4.1 Area-weighted mean — applied to rates, means and concentrations
+
+Applied to mean_temp_C, rainfall_mm, uvb_average, pm25_mean, poor_sanitation_pct and infectious_pct_of_certified_deaths.
+
+Weights were derived from the grid-cell counts reported by each source, which serve as an area proxy:
+
+Source	J&K cells	Ladakh cells	J&K weight
+CRU temperature (0.5°)	24	65	0.270
+Rainfall (0.25°)	89	263	0.253
+UV-B	6	15	0.286
+
+Sources reporting no cell count (pm25_mean, poor_sanitation_pct, infectious_pct_of_certified_deaths) were weighted using the finest available grid, that of the rainfall data (0.253 / 0.747).
+
+Area weighting was adopted in preference to population weighting at the user's direction. The two approaches differ materially, since Ladakh constitutes approximately 75 per cent of the combined land area but approximately 2 per cent of the combined population. For 2015, area weighting yields a mean temperature of 1.49 °C against 9.83 °C under population weighting, and rainfall of 859 mm against 1,612 mm. The resulting values therefore describe the territory rather than the inhabited portion of it.
+
+4.2 Sum of numerator and denominator — applied to per-capita quantities
+
+Applied to urban_pct, tourism_per_person and pct_population_affected_by_flooding. The numerator and denominator were summed separately across the two units before division, rather than averaging two already-divided values.
+
+4.3 Carried unchanged
+
+livestock_per_capita has no annual source and no separate Ladakh value. The existing Jammu and Kashmir figure was carried unchanged across all eight years.
+
+5. Variables without an annual source
+
+livestock_per_capita is the sole static variable remaining. Its single value is repeated across all eight years for each state. It therefore contributes only to between-state variation and cannot explain within-state change over time.
+
+6. Missing data
+Variable	Missing cells	Explanation
+infectious_pct_of_certified_deaths	8	Jammu and Kashmir, 2015–2020. Neither Jammu and Kashmir nor Ladakh appears in the MCCD file before 2021.
+livestock_per_capita	8	Andhra Pradesh. Absent from the previous table; not introduced here.
+
+Two further points are recorded for transparency.
+
+First, the MCCD file reports Jammu and Kashmir as 0.0 per cent for both 2021 and 2022. For a state of approximately 13 million inhabitants this is more plausibly a missing value recorded as zero than a true figure. The merged values for those two years (3.36 and 6.20) are consequently derived almost entirely from Ladakh.
+
+Second, neither Jammu and Kashmir nor Ladakh appears anywhere in the EM-DAT flood file. pct_population_affected_by_flooding is therefore recorded as zero for all eight years. This represents the absence of EM-DAT-scale flood events rather than a measured zero.
+
+7. Verification
+
+The annual values were averaged across 2015–2022 for each state and compared against the corresponding static values in the previous table. For every state other than Jammu and Kashmir, mean_temp_C, rainfall_mm, poor_sanitation_pct and urban_pct agreed to within rounding error, confirming that the yearly disaggregation reproduces the earlier aggregates.
+
+Jammu and Kashmir differs substantially, as intended, owing to the area-weighted merger of Ladakh: mean temperature falls from 10.56 °C to 1.76 °C, rainfall from 1,214 mm to 605 mm, PM2.5 from 26.2 to 13.2 µg/m³, and poor sanitation rises from 33.9 to 51.7 per cent. Urban percentage is substantially unchanged at 29.4 per cent, as expected of a population-based quantity.
+
+Small residual differences (below 1.1 units) were observed for pm25_mean in a few states, and larger differences for tourism_per_person, attributable to differences in the averaging window and population denominator used in the earlier table. The present table applies a single consistent definition throughout.
+
+8. Output
+
+168 rows; 13 columns. Column n_missing records the count of missing values in each row.

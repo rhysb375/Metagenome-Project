@@ -535,3 +535,30 @@ Small residual differences (below 1.1 units) were observed for pm25_mean in a fe
 8. Output
 
 168 rows; 13 columns. Column n_missing records the count of missing values in each row.
+
+
+
+1/12/2026 Smoothing diagnostics
+The assumption being made
+
+A binomial model treats every isolate within a centre-year as an independent observation sharing a common probability of resistance. Under that assumption the variance is fixed by the mean and the sample size; there is no free parameter governing how much the data may vary. For a cell of 3,000 isolates at a resistance proportion of 0.5, the model expects variation of approximately ±1.8 percentage points and no more.
+
+Why the assumption fails for this dataset
+
+Isolates within a centre-year are not independent. Clonal transmission within a hospital can produce many closely related isolates from a single outbreak; these contribute fully to the count while contributing far less to the information. Four further mechanisms act in the same direction: the mix of intensive care, inpatient and outpatient specimens differs between centres and shifts between years; sampling policy and the handling of duplicate isolates from the same patient are not standardised across the network; revisions to CLSI breakpoints reclassify isolates between susceptible and resistant without any change in the organism; and the COVID-19 pandemic disrupted reporting volumes and patient populations during 2020 and 2021. Each produces variation in excess of what the binomial permits.
+
+Specification adopted
+
+An observation-level random effect, written (1 | obs), was added to the model.
+
+The term works as follows. Each row of the data is one centre in one year, and the model adds to each row a small adjustment of its own, which may be positive or negative. The size of these adjustments is not chosen in advance; the model estimates from the data how large they typically need to be. The effect is that the model no longer asserts that a particular centre-year was exactly 47 per cent resistant, but that it was approximately 47 per cent, with the margin estimated rather than assumed.
+
+This gives the model a second quantity it can adjust. Previously the amount of variation it expected followed automatically from the resistance proportion and the number of isolates, and could not be altered. The new term allows the expected variation to be set separately from the proportion, so that data which are messier than simple counting would predict can be represented honestly.
+
+Two consequences follow. First, the addition is safe: if the data turn out to behave as simple counts after all, the estimated adjustments shrink towards zero and the model reduces to the one that would have been fitted without the term. Nothing is lost by including it unnecessarily. Second, the term changes the uncertainty rather than the answer. The estimated resistance proportions themselves move very little; what widens is the uncertainty reported around them, and around the estimated change over time. Omitting the term would produce uncertainty intervals that are too narrow, and would make differences between centres, or trends across years, appear better supported than the data warrant.
+
+Verification
+
+The binomial assumption cannot be assessed from the posterior summaries of the coefficients; it can only be assessed by asking whether data simulated from the fitted model resemble the data observed. Two posterior predictive checks are run on each model. pp_check(fit, ndraws = 100) overlays 100 simulated datasets on the observed data and checks the overall distribution. pp_check(fit, type = "stat", stat = "sd") compares the standard deviation of the observed data against the distribution of standard deviations across the simulated replicates, and tests dispersion directly.
+
+Where the observed standard deviation falls within that distribution, the fitted dispersion is adequate. Where it falls in the upper tail, residual overdispersion remains and a beta-binomial likelihood — which addresses the same problem by a different route — would be adopted instead.

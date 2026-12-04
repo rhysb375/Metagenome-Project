@@ -562,3 +562,18 @@ Verification
 The binomial assumption cannot be assessed from the posterior summaries of the coefficients; it can only be assessed by asking whether data simulated from the fitted model resemble the data observed. Two posterior predictive checks are run on each model. pp_check(fit, ndraws = 100) overlays 100 simulated datasets on the observed data and checks the overall distribution. pp_check(fit, type = "stat", stat = "sd") compares the standard deviation of the observed data against the distribution of standard deviations across the simulated replicates, and tests dispersion directly.
 
 Where the observed standard deviation falls within that distribution, the fitted dispersion is adequate. Where it falls in the upper tail, residual overdispersion remains and a beta-binomial likelihood — which addresses the same problem by a different route — would be adopted instead.
+
+
+
+
+
+4/12/2026 Parsing collection date for runs
+PRJNA1445932 — 398 runs, Maharashtra, gut. Huey et al., Nat Commun 2026;17:9242. The trial ran March 2017 – July 2018 with nine months' follow-up, so enrolment necessarily fell between March and October 2017. Sample identifiers encode the timepoint as a suffix (_B, _M, _E); the decode was verified against four figures reported in the paper (168 baseline specimens, 199 participants, 108 endpoint specimens, baseline median age 14.62 months). Baselines are assigned to 2017 (168 runs), midpoints and endpoints to 2018 (230 runs). Timepoints are interleaved across accessions SRR37872404–SRR37872801; assignment is by sample-name suffix, not accession position. Year-level precision only; to be declared as an inference.
+
+PRJNA982871 — 1 run, Maharashtra, wastewater. Gupta et al., Bioresour Technol 2023;386:129471. All dates are given as reactor-days. SRR24910533 is SAMN35716360, the day-1,700 specimen. Anchoring the reported 276-day lockdown suspension (days 832–1,108) to 25 March 2020 places day 1,700 in August 2022, consistent with BioSample release on 1 July 2023. Assigned 2022. Reservation recorded: phases II and III are only 115 days apart in the paper's own table and cannot both be winters under any anchor; plausible alternatives give 2021 or 2022, both in window.
+
+PRJNA1258603 — 25 runs, Nagaland, gut. MSc thesis, Sengupta, IISER Kolkata, May 2025. No collection date stated. Registration number and submission date bound fieldwork to 2023 at the earliest, most probably 2024. No date assigned; determined to fall outside the window. Nagaland therefore contributes no dated runs and is to be reported as outside the analysis window rather than as missing dates. No further recovery to be attempted.
+
+PRJNA1082632 — 5 runs, Karnataka, gut. D'Aloisio et al., npj Biofilms Microbiomes 2025;11:151. No dates reported; ethics approval 2021, released March 2024. No date assigned. Five runs against 194 already dated for Karnataka; recovery not pursued.
+
+30 runs excluded from last two samples due to no possible discernment from their corresponding paper as to the collection dates.
